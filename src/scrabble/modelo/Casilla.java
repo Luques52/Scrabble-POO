@@ -36,7 +36,7 @@ public class Casilla {
     // devuelve cuántos puntos aporta esta casilla aplicando solo el multiplicador de letra
     public int calcularValor()
     {
-        // si la casilla está vacía, no aporta puntos
+        // si la casilla está vacía no aporta puntos
         if (!this.estaOcupada())
         {
             return 0;

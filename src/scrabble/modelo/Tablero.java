@@ -4,7 +4,7 @@ public class Tablero {
     // creo el atributo de las grillas para las casillas del tablero
     private Casilla[][] casillas;
 
-    // mapa del tablero oficial: T triple palabra, D doble palabra, t triple letra, d doble letra, . normal
+    // mapa del tablero oficial T triple palabra D doble palabra t triple letra d doble letra . normal
     private static final String[] MAPA = {
             "T..d...T...d..T",
             ".D...t...t...D.",
@@ -13,7 +13,7 @@ public class Tablero {
             "....D.....D....",
             ".t...t...t...t.",
             "..d...d.d...d..",
-            "T..d...D...d..T",   // fila 7: el centro [7][7] es la D seria la estrella de inicio
+            "T..d...D...d..T",   // fila 7 el centro [7][7] es la D seria la estrella de inicio
             "..d...d.d...d..",
             ".t...t...t...t.",
             "....D.....D....",
@@ -38,7 +38,7 @@ public class Tablero {
 
     }
 
-    // traduce un carácter del mapa al tipo de casilla que le corresponde
+    // traduce un caracter del mapa al tipo de casilla que le corresponde
     private TipoCasilla tipoSegunMapa(char letra)
     {
         if (letra == 'T')
@@ -79,22 +79,22 @@ public class Tablero {
     // lanza la excepcion de casilla ocupada si la casilla ya tiene ficha eso controla la casilla
     public void colocarFicha(Ficha ficha, int fila, int columna) throws PosicionInvalidaException, CasillaOcupadaException
     {
-        // si la posición no existe no se puede colocar
+        // si la posicion no existe no se puede colocar
         if (!this.posicionValida(fila, columna))
         {
             throw new PosicionInvalidaException();
         }
-        // le pido a la casilla que coloque la ficha ella controla si está ocupada
+        // le pido a la casilla que coloque la ficha ella controla si esta ocupada
         this.casillas[fila][columna].colocarFicha(ficha);
     }
 
-    // arma el texto de la palabra que está en el tablero letra por letra
+    // arma el texto de la palabra que esta en el tablero letra por letra
     public String leerPalabra(int fila, int columna, boolean horizontal, int largo)
     {
         String palabra = "";
         for (int i = 0; i < largo; i++)
         {
-            // calculo la posición de la letra número i
+            // calculo la posicion de la letra número i
             int f = fila;
             int c = columna;
             if (horizontal)
@@ -112,7 +112,7 @@ public class Tablero {
     }
 
     // calcula los puntos de una palabra suma el valor de cada casilla junto a su multiplicador de letra
-    // y después aplica los multiplicadores de palabra
+    // y despues aplica los multiplicadores de palabra
     public int calcularPuntaje(int fila, int columna, boolean horizontal, int largo)
     {
         int suma = 0;
@@ -120,7 +120,7 @@ public class Tablero {
 
         for (int i = 0; i < largo; i++)
         {
-            // calculo la posición
+            // calculo la posicion
             int f = fila;
             int c = columna;
             if (horizontal)

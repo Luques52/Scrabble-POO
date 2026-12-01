@@ -1,7 +1,7 @@
 package scrabble.observer;
 
-// Código del profe (Clase 10 - Chat MVC + Observer), copiado tal cual del repositorio de la cátedra.
-// Implementación reutilizable del observado: guarda la lista de observadores y les avisa a todos.
+// Codigo del profe copiado tal cual del repositorio de la catedra
+// Implementacion reutilizable del observado guarda la lista de observadores y les avisa a todos
 // La Partida hereda de esta clase para poder ser observada.
 
 import java.util.ArrayList;

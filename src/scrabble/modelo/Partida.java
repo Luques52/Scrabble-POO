@@ -13,7 +13,7 @@ public class Partida extends Observable {
     private Diccionario diccionario;
     private Tablero tablero;
     private Bolsa bolsa;
-    // cuántos jugadores pasaron seguidos (si pasan todos termina la partida)
+    // cuántos jugadores pasaron seguidos si pasan todos termina la partida
     private int pasesSeguidos;
 
     // crea una partida con el diccionario ya cargado despues los demas atributos arrancan nuevos
@@ -95,7 +95,7 @@ public class Partida extends Observable {
     }
 
     // el jugador actual juega una palabra la valida, coloca las fichas y suma los puntos
-    // letras una ficha por elemento por ejemplo ["CH", "I", "C", "O"]
+    // letras una ficha por elemento por ejemplo "CH", "I", "C", "O"
     public void jugarPalabra(List<String> letras, int fila, int columna, boolean horizontal)
             throws PalabraInvalidaException, AtrilLlenoException, FichaNoEncontradaException, PosicionInvalidaException, CasillaOcupadaException, BolsaVaciaException
     {
@@ -151,7 +151,7 @@ public class Partida extends Observable {
             }
             else
             {
-                // está vacía esta letra la tiene que poner el jugador
+                // esta vacía esta letra la tiene que poner el jugador
                 letrasNuevas.add(letras.get(i));
             }
         }
@@ -196,7 +196,7 @@ public class Partida extends Observable {
         }
 
         // coloco las fichas nuevas en las casillas vacíasen orden
-        int siguiente = 0;   // cuál de las fichas sacadas toca poner
+        int siguiente = 0;   // cual de las fichas sacadas toca poner
         for (int i = 0; i < letras.size(); i++)
         {
             int f = fila;
@@ -210,7 +210,7 @@ public class Partida extends Observable {
                 f = fila + i;
             }
 
-            // solo pongo ficha donde está vacío las ocupadas ya tenían su letra
+            // solo pongo ficha donde esta vacio las ocupadas ya tenian su letra
             if (!this.tablero.getCasilla(f, c).estaOcupada())
             {
                 this.tablero.colocarFicha(fichasSacadas.get(siguiente), f, c);
@@ -218,7 +218,7 @@ public class Partida extends Observable {
             }
         }
 
-        // calculo los puntos de la palabra y le sumo 50 si usó las 7 fichas
+        // calculo los puntos de la palabra y le sumo 50 si uso las 7 fichas
         int puntos = this.tablero.calcularPuntaje(fila, columna, horizontal, letras.size());
         if (fichasSacadas.size() == 7)
         {
@@ -229,17 +229,17 @@ public class Partida extends Observable {
         // le sumo los puntos al jugador le repongo fichas y paso el turno
         this.getJugadorActual().sumarPuntos(puntos);
         this.reponerFichas(this.getJugadorActual());
-        // jugó una palabra se corta la racha de pases
+        // jugo una palabra se corta la racha de pases
         this.pasesSeguidos = 0;
         this.pasarTurno();
-        // aviso que se jugó una palabra
+        // aviso que se jugo una palabra
         this.notificarObservadores(Evento.PALABRA_JUGADA);
 
 
     }
 
 
-    // devuelve true si la partida terminó
+    // devuelve true si la partida termino
     public boolean terminoPartida()
     {
         // pasaron todos los jugadores seguidos
@@ -247,7 +247,7 @@ public class Partida extends Observable {
         {
             return true;
         }
-        // la bolsa está vacía y algún jugador se quedó sin fichas
+        // la bolsa esta vacia y algun jugador se quedo sin fichas
         if (this.bolsa.estaVacia())
         {
             for (Jugador jugador : this.jugadores)
@@ -258,7 +258,7 @@ public class Partida extends Observable {
                 }
             }
         }
-        // si no pasó ninguna de las dos, se sigue jugando
+        // si no paso ninguna de las dos se sigue jugando
         return false;
     }
 
@@ -273,7 +273,7 @@ public class Partida extends Observable {
             throw new CambioInvalidoException();
         }
 
-        // saco del atril las fichas que quiere cambiar si le falta alguna le devuelvo las que saqué
+        // saco del atril las fichas que quiere cambiar si le falta alguna le devuelvo las que saque
         Atril atril = this.getJugadorActual().getAtril();
         List<Ficha> fichasSacadas = new ArrayList<>();
         try
@@ -299,10 +299,10 @@ public class Partida extends Observable {
             this.bolsa.agregarFicha(ficha);   // la devuelvo a la bolsa
         }
 
-        // cambiar cuenta como jugada: se corta la racha de pases y pasa el turno
+        // cambiar cuenta como jugada se corta la racha de pases y pasa el turno
         this.pasesSeguidos = 0;
         this.pasarTurno();
-        // aviso que cambió el turno
+        // aviso que cambio el turno
         this.notificarObservadores(Evento.TURNO_PASADO);
     }
 

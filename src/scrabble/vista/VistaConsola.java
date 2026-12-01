@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 
 // vista de consola dibuja el tablero y el atril con texto y le pide las jugadas al usuario
-// no sabe nada de las reglas del juego todo lo que el usuario pide se lo pasa al controlador
+// no sabe nada de las reglas del juego lo que el usuario pide se lo pasa al controlador
 public class VistaConsola implements IVista {
 
     private Controlador controlador;
@@ -31,7 +31,7 @@ public class VistaConsola implements IVista {
         this.controlador = controlador;
     }
 
-    // arranca el juego: pide los nombres, inicia la partida y pide jugadas hasta que termine
+    // arranca el juego pide los nombres inicia la partida y pide jugadas hasta que termine
     @Override
     public void iniciar()
     {
@@ -57,7 +57,7 @@ public class VistaConsola implements IVista {
             }
         }
 
-        // al iniciar, la partida avisa y el controlador me pide mostrar el tablero y el turno
+        // al iniciar la partida avisa y el controlador me pide mostrar el tablero y el turno
         this.controlador.iniciarPartida();
 
         // pido jugadas mientras la partida no termine
@@ -67,7 +67,7 @@ public class VistaConsola implements IVista {
         }
     }
 
-    // muestra el menú del turno y le pasa al controlador lo que eligió el jugador
+    // muestra el menú del turno y le pasa al controlador lo que eligio el jugador
     private void pedirJugada()
     {
         System.out.println();
@@ -100,7 +100,7 @@ public class VistaConsola implements IVista {
         }
     }
 
-    // lee una línea como "c a s a" y la convierte en la lista ["C", "A", "S", "A"]
+    // lee una línea como "c a s a" y la convierte en la lista "C", "A", "S", "A"
     private List<String> leerLetras()
     {
         List<String> letras = new ArrayList<>();
@@ -114,7 +114,7 @@ public class VistaConsola implements IVista {
         return letras;
     }
 
-    // pide un número; si el usuario escribe algo que no es número, lo vuelve a pedir
+    // pide un numero si el usuario escribe algo que no es numero lo vuelve a pedir
     private int leerNumero(String mensaje)
     {
         while (true)
@@ -131,13 +131,13 @@ public class VistaConsola implements IVista {
         }
     }
 
-    // dibuja el tablero: las fichas con su letra y las casillas vacías con su tipo
-    // (. normal, d doble letra, t triple letra, D doble palabra, T triple palabra)
+    // dibuja el tablero las fichas con su letra y las casillas vacías con su tipo
+    // . normal, d doble letra, t triple letra, D doble palabra, T triple palabra
     @Override
     public void mostrarTablero(Tablero tablero)
     {
         System.out.println();
-        // encabezado con los números de columna
+        // encabezado con los numeros de columna
         System.out.print("    ");
         for (int columna = 0; columna < 15; columna++)
         {
@@ -167,7 +167,7 @@ public class VistaConsola implements IVista {
         System.out.println("Referencias: . normal | d doble letra | t triple letra | D doble palabra | T triple palabra");
     }
 
-    // devuelve el símbolo con el que se dibuja cada tipo de casilla vacía
+    // devuelve el simbolo con el que se dibuja cada tipo de casilla vacia
     private String simboloDe(TipoCasilla tipo)
     {
         switch (tipo)
@@ -185,7 +185,7 @@ public class VistaConsola implements IVista {
         }
     }
 
-    // muestra los puntajes, de quién es el turno y su atril (letra y valor de cada ficha)
+    // muestra los puntajes de quién es el turno y su atril letra y valor de cada ficha
     @Override
     public void mostrarTurno(Jugador jugadorActual, List<Jugador> jugadores)
     {
@@ -212,7 +212,7 @@ public class VistaConsola implements IVista {
         System.out.println("ERROR: " + mensaje);
     }
 
-    // muestra que terminó la partida con los puntajes finales
+    // muestra que termino la partida con los puntajes finales
     @Override
     public void mostrarFinDePartida(List<Jugador> jugadores)
     {

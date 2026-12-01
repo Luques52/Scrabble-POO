@@ -81,7 +81,7 @@ public class Controlador implements IObservador {
         }
     }
 
-    // arranca la partida (reparte fichas y avisa a la vista)
+    // arranca la partida reparte fichas y avisa a la vista
     public void iniciarPartida()
     {
         try
@@ -125,7 +125,7 @@ public class Controlador implements IObservador {
         }
     }
 
-    // la vista pregunta si terminó la partida (para dejar de pedir jugadas)
+    // la vista pregunta si terminó la partida para dejar de pedir jugadas
     public boolean terminoPartida()
     {
         return this.partida.terminoPartida();
